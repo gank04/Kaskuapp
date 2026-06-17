@@ -1,0 +1,356 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-primary-50: rgba(16, 185, 129, 0.1);
+  --color-primary-100: rgba(16, 185, 129, 0.2);
+  --color-primary-600: #10b981;
+  --color-primary-700: #059669;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #080c18;
+  color: #f1f5f9;
+}
+
+/* Custom scrollbar styling for frosted theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Stripes styling */
+.bg-stripes {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.05) 10px,
+    rgba(255, 255, 255, 0.1) 10px,
+    rgba(255, 255, 255, 0.1) 20px
+  );
+}
+
+/* ==========================================================================
+   PERSISTENT FROSTED GLASS LIGHT MODE CONTRAST OVERRIDES
+   ========================================================================== */
+
+body.light-mode {
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+/* Custom scrollbar styling in Light Mode */
+body.light-mode ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.02);
+}
+body.light-mode ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+body.light-mode ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+/* Pattern stripes in Light Mode */
+body.light-mode .bg-stripes {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(0, 0, 0, 0.02),
+    rgba(0, 0, 0, 0.02) 10px,
+    rgba(0, 0, 0, 0.04) 10px,
+    rgba(0, 0, 0, 0.04) 20px
+  );
+}
+
+/* Frosted glass container cards in Light Mode */
+body.light-mode .backdrop-blur-md,
+body.light-mode .backdrop-blur-xl {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(226, 232, 240, 0.82) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.03) !important;
+}
+
+body.light-mode .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.75) !important;
+  border-color: rgba(226, 232, 240, 0.85) !important;
+}
+
+body.light-mode .border-white\/10 {
+  border-color: rgba(226, 232, 240, 0.85) !important;
+}
+
+body.light-mode .border-white\/5 {
+  border-color: rgba(241, 245, 249, 0.8) !important;
+}
+
+/* Hover transitions in Light Mode */
+body.light-mode .hover\:bg-white\/10:hover {
+  background-color: rgba(241, 245, 249, 0.85) !important;
+}
+
+body.light-mode .hover\:bg-white\/5:hover {
+  background-color: rgba(241, 245, 249, 0.55) !important;
+}
+
+/* Text elements adaptations for optimal readability */
+/* Text elements adaptations for optimal readability */
+body.light-mode .text-white {
+  color: #0f172a !important;
+}
+
+body.light-mode .text-slate-100 {
+  color: #1e293b !important;
+}
+
+body.light-mode .text-slate-200 {
+  color: #334155 !important;
+}
+
+body.light-mode .text-slate-300 {
+  color: #475569 !important;
+}
+
+body.light-mode .text-slate-350,
+body.light-mode .text-slate-355 {
+  color: #475569 !important;
+}
+
+body.light-mode .text-slate-400 {
+  color: #64748b !important;
+}
+
+body.light-mode .text-slate-450,
+body.light-mode .text-slate-550,
+body.light-mode .text-slate-600 {
+  color: #1e293b !important;
+}
+
+body.light-mode .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Light color accents mapped to high contrast readable formats */
+body.light-mode .text-indigo-200,
+body.light-mode .text-indigo-300 {
+  color: #4338ca !important; /* indigo-700 */
+}
+
+body.light-mode .text-indigo-400 {
+  color: #4f46e5 !important; /* indigo-600 */
+}
+
+body.light-mode .text-indigo-500 {
+  color: #3730a3 !important; /* indigo-800 */
+}
+
+body.light-mode .text-emerald-300,
+body.light-mode .text-emerald-350,
+body.light-mode .text-emerald-400 {
+  color: #047857 !important; /* emerald-700 */
+}
+
+body.light-mode .text-emerald-450 {
+  color: #065f46 !important; /* emerald-800 */
+}
+
+body.light-mode .text-amber-300,
+body.light-mode .text-amber-400 {
+  color: #b45309 !important; /* amber-700 */
+}
+
+body.light-mode .text-amber-450 {
+  color: #92400e !important; /* amber-800 */
+}
+
+body.light-mode .text-amber-455 {
+  color: #78350f !important; /* amber-900 */
+}
+
+body.light-mode .text-rose-300,
+body.light-mode .text-rose-400 {
+  color: #be123c !important; /* rose-700 */
+}
+
+body.light-mode .text-rose-455 {
+  color: #9f1239 !important; /* rose-800 */
+}
+
+body.light-mode .text-blue-300 {
+  color: #1d4ed8 !important; /* blue-700 */
+}
+
+/* Map custom midnight dark containers to clean frosted glass with high contrast */
+body.light-mode .bg-\[\#0d1222\],
+body.light-mode .bg-\[\#0c1222\],
+body.light-mode .bg-\[\#050915\] {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  color: #0f172a !important;
+  border-color: rgba(226, 232, 240, 0.85) !important;
+}
+
+body.light-mode .bg-slate-950\/40 {
+  background-color: rgba(241, 245, 249, 0.75) !important;
+  border-color: rgba(226, 232, 240, 0.82) !important;
+  color: #0f172a !important;
+}
+
+body.light-mode .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.75) !important;
+  border-color: rgba(226, 232, 240, 0.85) !important;
+}
+
+/* Maintain original white text selectively inside elements with solid dark or vibrant colors */
+body.light-mode .bg-slate-950 .text-white,
+body.light-mode .bg-slate-900 .text-white,
+body.light-mode .bg-amber-600 .text-white,
+body.light-mode .bg-emerald-600 .text-white,
+body.light-mode .bg-indigo-600 .text-white,
+body.light-mode .bg-rose-600 .text-white,
+body.light-mode .bg-purple-600 .text-white,
+body.light-mode .bg-slate-700 .text-white,
+body.light-mode .bg-slate-600 .text-white,
+body.light-mode .bg-amber-500 .text-white,
+body.light-mode .bg-emerald-500 .text-white,
+body.light-mode .bg-indigo-505 .text-white,
+body.light-mode .bg-indigo-500 .text-white,
+body.light-mode .bg-rose-500 .text-white,
+body.light-mode .bg-purple-500 .text-white,
+body.light-mode [class*="bg-emerald-"] .text-white,
+body.light-mode [class*="bg-indigo-"] .text-white,
+body.light-mode [class*="bg-rose-"] .text-white,
+body.light-mode [class*="bg-amber-"] .text-white,
+body.light-mode [class*="bg-purple-"] .text-white {
+  color: #ffffff !important;
+}
+
+/* Ensure inputs, select, options, and placeholders style cleanly in light mode */
+body.light-mode input::placeholder,
+body.light-mode textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+body.light-mode select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Modal backgrounds overlay transition */
+body.light-mode .bg-slate-900\/80,
+body.light-mode .bg-slate-950\/80 {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(4px);
+}
+
+/* ==========================================================================
+   PREMIUM COSMIC PURPLE DARK MODE (NEXARO STYLE)
+   ========================================================================== */
+
+/* Apply only when light-mode is NOT active (meaning Dark mode is active) */
+body:not(.light-mode) {
+  background-color: #090616 !important;
+  color: #f1f5f9 !important;
+  background-image: 
+    radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(99, 102, 241, 0.04) 0%, transparent 40%);
+}
+
+body:not(.light-mode) .backdrop-blur-md,
+body:not(.light-mode) .backdrop-blur-xl {
+  background-color: rgba(19, 15, 38, 0.65) !important;
+  border-color: rgba(44, 36, 92, 0.72) !important;
+  box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.5) !important;
+}
+
+body:not(.light-mode) .bg-white\/5 {
+  background-color: rgba(19, 15, 38, 0.55) !important;
+  border-color: rgba(44, 36, 92, 0.68) !important;
+}
+
+body:not(.light-mode) .bg-[#0d1222],
+body:not(.light-mode) .bg-[#0c1222],
+body:not(.light-mode) .bg-[#050915] {
+  background-color: rgba(19, 15, 38, 0.7) !important;
+  border-color: rgba(44, 36, 92, 0.72) !important;
+}
+
+body:not(.light-mode) .bg-slate-950\/40 {
+  background-color: rgba(9, 6, 22, 0.85) !important;
+  border-color: rgba(30, 24, 66, 0.65) !important;
+}
+
+body:not(.light-mode) .border-white\/10 {
+  border-color: rgba(44, 36, 92, 0.68) !important;
+}
+
+body:not(.light-mode) .border-white\/5 {
+  border-color: rgba(34, 28, 70, 0.45) !important;
+}
+
+/* Hover transitions in premium Space Mode */
+body:not(.light-mode) .hover\:bg-white\/10:hover {
+  background-color: rgba(31, 25, 61, 0.85) !important;
+}
+
+body:not(.light-mode) .hover\:bg-white\/5:hover {
+  background-color: rgba(28, 22, 56, 0.6) !important;
+}
+
+/* Inputs and select fields inside Space Mode */
+body:not(.light-mode) input,
+body:not(.light-mode) select,
+body:not(.light-mode) textarea {
+  background-color: rgba(22, 18, 48, 0.75) !important;
+  border-color: rgba(50, 41, 109, 0.8) !important;
+  color: #ffffff !important;
+}
+
+body:not(.light-mode) input::placeholder,
+body:not(.light-mode) textarea::placeholder {
+  color: #5c598a !important;
+}
+
+/* Scrollbar customize in space mode */
+body:not(.light-mode) ::-webkit-scrollbar-track {
+  background: rgba(9, 6, 22, 0.3) !important;
+}
+
+body:not(.light-mode) ::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.15) !important;
+  border: 1px solid rgba(44, 36, 92, 0.3) !important;
+}
+
+body:not(.light-mode) ::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.3) !important;
+}
+
+/* Custom animated background elements support */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+

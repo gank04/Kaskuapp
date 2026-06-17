@@ -1,0 +1,6 @@
+{
+  "name": "Pencatat Keuangan Mandiri",
+  "description": "Aplikasi pencatat pemasukan dan pengeluaran mandiri dengan pembatasan kategori, sub-kategori, target goals bulanan, mutasi terproteksi kode akses, serta fitur ekspor laporan keuangan format PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
